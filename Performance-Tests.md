@@ -8,20 +8,26 @@
 * test code from [PerformanceTest.java](https://github.com/Domo42/saga-lib/blob/master/saga-lib-perftest/src/test/java/com/codebullets/sagalib/perftest/PerformanceTest.java)
 * saga-lib default settings
 * guice injector
-* 100.000 messages handled
+* 100,000 messages handled
 
 **Results**
-Max Time       : 595µs
-Min            : 0µs
-Mean           : 6.29971µs
-Std. Deviation : 10.7851
-
-
+* Max Time       : 595µs
+* Min Time       : 0µs
+* Mean Time      : 6.29971µs
+* Std. Deviation : 10.7851
 
 ***Description***
 
+As expected when running on the Oracle JVM the duration for handling a single message varies a lot betwee different runs. In the test recorded here 100,000 samples have been taken ranging from too fast to measure (32 times) up to almost 6ms. The mean value is 6.2µs which means on average the saga lib is able to handle about 160 thousand messages per second on a single thread. Having multiple CPUs and thread will boost this value further.
+
+While having the average mean time as well as the standard deviation already paints a good picture this is not the whole truth. When used as part of a SOA environment You probably want to create a Service Level Agreement (SLA) for your services. Response times in such a SLA are usually defined as percentages a specific latency or duration can be expected for requests to be handled.
+
+This is what the next figure provides. It shows that 50% of all messages are handled in 2µs or less. About 80% are handled in 10µs and less. However there are still some hiccups and some messages are taking longer. This is may for example be caused by the GC kicking in or other processes on the machine getting granted some CPU time. In the raw data below we can see that after 64µs 99,9% of messages have been handled but a 96 out of 100,000 have not been processed within that time.
+
+[[testDuration.png]]
+
 ***Raw Output***
-    Single saga 100000 times handled
+
     Recorded 100000 records
     Max            : 595µs
     Min            : 0µs
