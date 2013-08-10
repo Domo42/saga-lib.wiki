@@ -1,1 +1,2 @@
-Welcome to the saga-lib wiki!
+Performance to expect from the saga-lib together with guice:
+[Performance-Tests](Performance-Tests)
