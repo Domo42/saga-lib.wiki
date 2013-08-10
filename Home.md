@@ -1,2 +1,2 @@
 Performance to expect from the saga-lib together with guice:
-[Performance-Tests](Performance-Tests)
+[Performance-Tests](wiki/Performance-Tests)
