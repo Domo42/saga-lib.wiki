@@ -1,15 +1,16 @@
-## Test Environment
-Test performed single threaded on an Intel Core i7 2.80 Ghz
-Windows 7 64 Bit
-Oracle Java 1.7.0_25
+**Test Environment**
+* Intel Core i7 2.80 Ghz
+* Windows 7 64 Bit
+* Oracle Java 1.7.0_25
+* Single Thread
 
-## Test Setup
+**Test Setup**
 * test code from [PerformanceTest.java](https://github.com/Domo42/saga-lib/blob/master/saga-lib-perftest/src/test/java/com/codebullets/sagalib/perftest/PerformanceTest.java)
 * saga-lib default settings
 * guice injector
 * 100.000 messages handled
 
-## Results
+**Results**
 Max Time       : 595µs
 Min            : 0µs
 Mean           : 6.29971µs
@@ -17,10 +18,9 @@ Std. Deviation : 10.7851
 
 
 
-## Description
+***Description***
 
-## Raw Output
-***************
+***Raw Output***
     Single saga 100000 times handled
     Recorded 100000 records
     Max            : 595µs
