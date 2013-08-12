@@ -22,7 +22,7 @@ As expected when running on the Oracle JVM the duration for handling a single me
 
 While having the average mean time as well as the standard deviation already paints a good picture this is not the whole truth. When used as part of a SOA environment You probably want to create a Service Level Agreement (SLA) for your services. Response times in such a SLA are usually defined as percentages a specific latency or duration can be expected for requests to be handled.
 
-This is what the next figure provides. It shows that 50% of all messages are handled in 2µs or less. About 80% are handled in 10µs and less. However there are still some hiccups and some messages are taking longer. This is may for example be caused by the GC kicking in or other processes on the machine getting granted some CPU time. In the raw data below we can see that after 64µs 99,9% of messages have been handled but a 96 out of 100,000 have not been processed within that time.
+This is what the next figure provides. It shows that 50% of all messages are handled in 2µs or less. About 80% are handled in 10µs and less. However there are still some hiccups and some messages are taking longer. This may be caused for example by the GC kicking in or other processes on the machine getting granted some CPU time. In the raw data below we can see that after 64µs 99,9% of messages have been handled but a 96 out of 100,000 have not been processed within that time.
 
 [[testDuration.png]]
 
