@@ -4,5 +4,10 @@ The saga-lib is a Java library to organize domain events. The goal is to organiz
 
 This lib makes it easy for a developer to focus on the actual state changes and message handling. To do this the persistence of state as well as the possible escalation using timeouts is separated from the business code.
 
+* [[Initialize|Initialize]]
+* [[Writing Sagas|Sagas]]
+* [[Execution Order|Execution]]
+* [[Guice Integration|Guice]]
+
 Performance to expect from the saga-lib together with guice:
 [[Performance-Tests|Performance-Tests]]
