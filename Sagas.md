@@ -1,0 +1,1 @@
+To create a saga all there is to do is implementing the ```Saga``` interface.
