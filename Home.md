@@ -11,4 +11,4 @@ This lib makes it easy for a developer to focus on the actual state changes and 
 * [[Guice Integration|Guice]]
 
 Performance to expect from the saga-lib together with guice:
-[[Performance-Tests|Performance-Tests]]
+* [[Performance-Tests|Performance-Tests]]
