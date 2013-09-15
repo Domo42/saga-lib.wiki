@@ -16,9 +16,9 @@ This will start the saga lib with the following default behaviors:
 
 ### Saga Provider
 
-Something the the user of the saga-lib always has to set is a possibility for the lib to create new instances of the actual saga type. This is done by providing an instance of the ```SagaProviderFactory``` interface as shown in the example above. This interface is responsible to return a specific ```Provider<T>``` when requested capable to create new saga instances. The ```Provider<T>``` interface is defined in by [JSR-330]. [Guice] as well as [Spring] both support JSR-330 so it is quite easy to create a custom providers. Using JSR-330 has the benefit that the lib does not depend on a specific dependency injection (DI) framework and still allows developers to use DI techniques like constructor injection for saga implementations.
+Something the the user of the saga-lib always has to set is a possibility for the lib to create new instances of the actual saga type. This is done by providing an instance of the ```SagaProviderFactory``` interface using the saga-lib builder. This interface is responsible to return a specific ```Provider<T>``` when requested, which is capable to create new saga instances. The ```Provider<T>``` interface is defined in by [JSR-330]. [Guice] as well as [Spring] both support JSR-330 so it is quite easy to create custom providers. Using JSR-330 has the benefit that the lib does not depend on a specific dependency injection (DI) framework and still allows developers to use DI techniques like constructor injection for saga implementations.
 
-The saga lib provides a separate **saga-lib-guice** maven artifact that already implements ```SagaProviderFactory``` and forwarding all instance creation requests to Guice.
+The saga lib provides a separate **saga-lib-guice** maven artifact that already implements ```SagaProviderFactory``` forwarding all instance creation requests to Guice.
 
 If no dependency injection library is used the consumer of the library is responsible to create a saga instance itself. The following code snippet shows a simple example of a *SagaProviderFactory* implementation supporting only one type of saga (```MySaga```). 
 
