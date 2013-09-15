@@ -23,7 +23,7 @@ The saga lib provides a separate **saga-lib-guice** maven artifact that already 
 If no dependency injection library is used the consumer of the library is responsible to create a saga instance itself. The following code snippet shows a simple example of a *SagaProviderFactory* implementation supporting only one type of saga (```MySaga```). 
 
 ```java
-private static class MySagaProviderFactory implements SagaProviderFactory {
+public class MySagaProviderFactory implements SagaProviderFactory {
         @Override
         public Provider<? extends Saga> createProvider(final Class sagaClass) {
             return new Provider<MySaga>() {
