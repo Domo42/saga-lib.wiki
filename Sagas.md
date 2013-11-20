@@ -68,7 +68,7 @@ public class OrderProcessSaga extends AbstractSaga<OrderState> {
     }
 
     @StartsSaga
-    public void orderPlaces(final PlaceOrder orderRequest) {
+    public void orderPlaced(final PlaceOrder orderRequest) {
         String billingRequestId = billing.verifiyCredidCard(orderRequest.getCardNumber());
 
         state().setOrderRequestId(orderRequest.getRequestId());
