@@ -1,4 +1,4 @@
-Whenever asynchronous messaging is involved there is the problem of timeouts. There has to be certain business logic in case a request is not answered within the expected time span.
+Whenever asynchronous messaging is involved, there is the problem of timeouts. There has to be certain business logic in case a request is not answered within the expected time span.
 
 The saga-lib ships with a default implementation of ```TimeoutManager```. The implementation is based on Java timers. If this is not sufficient a custom implementations can be specified when [[initializing|Initialize]] the library. A saga needs to implement the ```NeedTimeouts``` interface to get the timeout manager injected. When inheriting from ```AbstractSaga``` the timeout manager is already available an be accessed though some helper methods.
 
