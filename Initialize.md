@@ -13,6 +13,7 @@ This will start the saga lib with the following default behaviors:
 * **In-Memory-Storage** The state of saga not finished will be stored in a dictionary in memory. The access is thread synchronized. To use a different kind of storage mechanism implement the interface ```StateStorage``` and provide an instance on the builders ```usingStorage``` method.
 * **Java Timers** When requesting timeouts in memory Java Timers will be used to trigger Timeout messages. To change this behavior implement the interface ```TimeoutManager``` and provide an instance on the builders ```usingTimeoutManager``` method.
 * **Classpath Scanning** During startup the saga-lib needs a list of all types implementing the ```Saga``` interface. By default the current classpath is scanned using the [reflections] library. This can be changed by creating a custom implementation of ```TypeScanner``` and setting the instance on the builders ```usingScanner``` method.
+* **Single Thread Background Executor** There are two ways a message can be handled. The first one is synchronously using ```MessageStream.handle()``` and asynchronously by calling ```MessageStream.add()```. By default *add* will put all message handling on a background daemon thread. This behavior can be changed by providing a custom Executor with the ```usingExecutor``` method. For example to have a pool of 5 threads doing the work, provide the executor returned from the JDKs ```Executors.newFixedThreadPool(5)``` method.
 
 ### Saga Provider
 
