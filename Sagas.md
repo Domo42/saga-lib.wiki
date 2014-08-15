@@ -6,7 +6,7 @@ As the order arrives from a client the credit card information needs to be verif
 
 First we needs to think of the state that is saved between the different messages. A saga state is a class that holds all the information that needs to be shared when handling different messages. This state is stored by the saga lib and recovered later when needed again. By default this class instance is stored in memory but the saga-lib makes it easy to save it into any kind of persistent data storage to be available even after fail-over scenarios. This can be done by implementing the ```StateStorage``` interface. (s. [[Initialize]] page).
 
-The example state below saves three different things; the originating *orderRequestId*, the *originator* where the request came from and the *billingRequestId* received from the Billling service. This billing request id is used as the instance key of the state. This is done by returning this value in the ```instanceKey()``` implementation. This key is later used to match the return message from the Billing service back to this specific saga state.
+The example state below saves three different things; the originating *orderRequestId* and the *originator* where the request came from. Later on the billing request is also stored. However is not an explicit property. Rather it is added to a set of the base class because it is used as the custom instance key of the state. This can be seen where the key is explicitly added to the state using addInstanceKey() inside the saga.
 
 ```java
 /**
@@ -15,11 +15,6 @@ The example state below saves three different things; the originating *orderRequ
 public class OrderState extends AbstractSagaState {
     private String orderRequestId;
     private Originator originator;
-    private String billingRequestId;
-
-    public void setBillingRequestId(final String requestId) {
-        billingRequestId = requestId;
-    }
 
     public String getOrderRequestId() {
         return orderRequestId;
@@ -35,15 +30,6 @@ public class OrderState extends AbstractSagaState {
 
     public void setOriginator(final Originator originator) {
         this.originator = originator;
-    }
-
-    /**
-     * This instance key is used route the CardVerified message back
-     * to this state instance.
-     */
-    @Override
-    public String instanceKey() {
-        return billingRequestId;
     }
 }
 ```
@@ -69,11 +55,11 @@ public class OrderProcessSaga extends AbstractSaga<OrderState> {
 
     @StartsSaga
     public void orderPlaced(final PlaceOrder orderRequest) {
-        String billingRequestId = billing.verifiyCredidCard(orderRequest.getCardNumber());
+        String billingRequestId = billing.verifyCredidCard(orderRequest.getCardNumber());
 
         state().setOrderRequestId(orderRequest.getRequestId());
         state().setOriginator(orderRequest.getOriginator());
-        state().setBillingRequestId(billingRequestId);
+        state().addInstanceKey(billingRequestId);
     }
 
     @EventHandler
@@ -111,4 +97,4 @@ public class OrderProcessSaga extends AbstractSaga<OrderState> {
 
 There are two additional methods inside the saga. ```createNewState()``` is required from the ```Saga``` interface and creates a new state instance. It is enough to create an empty instance. Basic properties on the state like the saga id will be automatically populated by the saga-lib.
 
-The other method ```keyReaders()``` is a little bit more complicated. Key readers are used to extract the key from a message matching any message property or value to an existing saga state. Sometimes the messages to be handled implement a common interface or base class with a property than can be used for matching. In this case one can implement a common reader class returning the specific value. In other case however it is not that simple. The example above assumes the message is defined is a 3rd party library an can not be changed. In this case the saga-lib provides a generic ```FunctionKeyReader``` that takes a ```KeyReadFunction``` callback handler. In the example above the callback function returns the requestId which is then used the the saga-lib to search for a matching saga state.
+The other method ```keyReaders()``` is a little bit more complicated. Key readers are used to extract the key from a message matching any message property or value to an existing saga state. Sometimes the messages to be handled implement a common interface or base class with a property than can be used for matching. In this case one can implement a common reader class returning the specific value. In other cases however it is not that simple. The example above assumes the message is defined in a 3rd party library and can not be changed. In this case the saga-lib provides a generic ```FunctionKeyReader``` that takes a ```KeyReadFunction``` callback handler. In the example above the callback function returns the requestId which is then used the the saga-lib to search for a matching saga state.
