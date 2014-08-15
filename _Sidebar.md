@@ -2,4 +2,5 @@
 * [[Initialize|Initialize]]
 * [[Writing Sagas|Sagas]]
 * [[Timeouts|Timeouts]]
+* [[Modules|Modules]]
 * [[Guice Integration|Guice]]
