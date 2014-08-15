@@ -1,6 +1,6 @@
 The saga lib ships with a [Guice](https://github.com/google/guice) integration module. This makes it very easy to create new saga instances and have custom dependencies injected directly.
 
-In fact it is much easier this way because with Guice it is not necessary to provide a ```SagaProviderFactory``` implemenation. Instead the saga-lib integration module provides its own class forwarding all saga creation requests to the Guice injector.
+In fact it is much easier this way because with Guice it is not necessary to provide a ```SagaProviderFactory``` implemenation. Instead the saga-lib integration module provides its own class, forwarding all saga creation requests to the Guice injector.
 
 To use the integration package reference the matching maven module.
 
