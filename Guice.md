@@ -17,6 +17,7 @@ To use the integration package reference the matching maven module.
 Starting the lib works almost the same as without Guice. There is specfic ```SagaModuleBuilder``` that has all the same configuration setup methods like the plain ```EventStreamBuilder``` from the base lib. The difference here is that it will not directly create a *MessageStream* instance. Instead a Guice module is created containing all the binding necessary to start the saga-lib. Once this binding module is available it can be used with Guice to start the DI container and request the *MessageStream* to handle messages.
 
 ```java
+// create the Guice module using saga-libs builder class using default settings
 Module sagaLibModule = SagaModuleBuilder.configure().build();
 
 // here only the saga-lib module is used to configure Guice. Most
