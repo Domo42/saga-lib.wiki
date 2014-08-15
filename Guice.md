@@ -21,7 +21,8 @@ Starting the lib works almost the same as without Guice. There is specfic ```Sag
 Module sagaLibModule = SagaModuleBuilder.configure().build();
 
 // here only the saga-lib module is used to configure Guice. Most
-// likely you want to specify additional modules containing other custom bindings.
+// likely you want to specify additional modules containing other
+// custom bindings.
 Injector injector = Guice.createInjector(sagaLibModule);
 MessageStream msgStream = injector.getInstance(MessageStream.class);
 
