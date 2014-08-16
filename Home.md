@@ -5,8 +5,8 @@ This lib makes it easy for a developer to focus on the actual state changes and 
 * [[Initialize|Initialize]]
 * [[Writing Sagas|Sagas]]
 * [[Timeouts|Timeouts]]
-* [[Modules|Modules]]
 * [[Execution Order|Execution]]
+* [[Modules|Modules]]
 * [[Guice Integration|Guice]]
 
 Performance to expect from the saga-lib together with guice:
