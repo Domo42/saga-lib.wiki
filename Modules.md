@@ -1,4 +1,4 @@
-Modules are called before and after a message has been handled as well as in error cases. This allows a module to prepare/cleanup things for the sagas or do common error handling.
+Modules are called before and after a message has been handled as well as in error cases. This allows a module to prepare/cleanup things for the sagas or do common error handling. Another common use case might be to start and later stop a database transaction that will then be used during the sagas execution.
 
 ### Configuration
 
