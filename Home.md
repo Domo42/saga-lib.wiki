@@ -21,4 +21,4 @@ The simplest way to use the library is to add a dependency to the maven artifact
 </dependency>
 ```
 
-Once the lib is referenced it is time to initialize it and start writing sagas.
+Once the lib is referenced it is time to [[initialize|Initialize]] it and start writing sagas.
