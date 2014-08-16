@@ -54,4 +54,4 @@ MessageStream msgStream = EventStreamBuilder.configure()
         .builder().build();
 ```
 
-The above example specifies two sagas to be executed before all others. First the *LogHandlerSaga* will be called and then the *AccountCheckerSaga*. There can be any number of additional instructions regarding execution order. Sagas not specified will be called after the others without any particular ordering.
+The above example specifies two sagas to be executed before all others. First the *LogHandlerSaga* will be called and then the *AccountCheckerSaga*. There can be any number of additional instructions regarding execution order by chaining additional ```then``` calls. Sagas not specified will be called after the others without any particular ordering.
