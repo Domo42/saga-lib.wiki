@@ -13,7 +13,7 @@ MessageStream msgStream = EventStreamBuilder.configure()
 
 The above snippet starts a new saga-lib message stream and configures a custom *LogModule* that will be used during message handling.
 
-### Module Implemenation
+### Module Implementation
 
 The next example shows a simple module that just logs every message being handled as well as errors.
 
