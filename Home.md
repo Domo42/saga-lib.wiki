@@ -17,7 +17,7 @@ The simplest way to use the library is to add a dependency to the maven artifact
 <dependency>
    <groupId>com.codebullets.saga-lib</groupId>
    <artifactId>saga-lib</artifactId>
-   <version>0.12.0</version>
+   <version>1.1.0</version>
 </dependency>
 ```
 
