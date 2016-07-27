@@ -27,12 +27,7 @@ If no dependency injection library is used the consumer of the library is respon
 public class MySagaProviderFactory implements SagaProviderFactory {
         @Override
         public Provider<? extends Saga> createProvider(final Class sagaClass) {
-            return new Provider<MySaga>() {
-                @Override
-                public MySaga get() {
-                    return new MySaga();
-                }
-            };
+            return () -> new MySaga();
         }
     }
 ```
