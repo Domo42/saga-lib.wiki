@@ -27,7 +27,7 @@ Injector injector = Guice.createInjector(sagaLibModule);
 MessageStream msgStream = injector.getInstance(MessageStream.class);
 
 // start using the saga-lib
-msgSream.add(theMessage)
+msgStream.add(theMessage)
 ```
 
 ### Writing Sagas
