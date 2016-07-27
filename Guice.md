@@ -8,7 +8,7 @@ To use the integration package reference the matching maven module.
 <dependency>
    <groupId>com.codebullets.saga-lib</groupId>
    <artifactId>saga-lib-guice</artifactId>
-   <version>0.9.0</version>
+   <version>2.0.0</version>
 </dependency>
 ```
 
