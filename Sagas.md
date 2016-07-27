@@ -81,14 +81,7 @@ public class OrderProcessSaga extends AbstractSaga<OrderState> {
         Collection<KeyReader> readers = new ArrayList<>(1);
         readers.add(KeyReaders.forMessage(
                 CardVerified.class,
-                new KeyExtractFunction<CardVerified, String>() {
-                    @Override
-                    public String key(final CardVerified verified) {
-                        // returns the string from the verified message to identify the original saga state.
-                        return verified.getRequestId();
-                    }
-                }
-            ));
+                verifiedMessage -> verifiedMessage.getRequestId()));
 
         return readers;
     }
