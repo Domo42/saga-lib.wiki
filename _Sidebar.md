@@ -1,6 +1,7 @@
 [[Home|Home]]
 * [[Initialize|Initialize]]
 * [[Writing Sagas|Sagas]]
+  - [[Direct Handler Description|HandlerDescription]]
 * [[Timeouts|Timeouts]]
 * [[Execution Order|Execution]]
 * [[Modules|Modules]]
