@@ -1,0 +1,46 @@
+Starting with v3.0.0 the saga-lib provides an alternative way to define the messages being handled by a single saga. If one does not want to use annotations it's possible to implement from ```DescribesHandlers``` to provide a handler description directly. The ```HandlerDescriptions``` is there to help with this task.
+
+```java
+public class DirectDescriptionSaga extends AbstractSaga<MySagaState>
+        implements DescribesHandlers {
+
+    private void startingSaga(final IncomingRequest startingMessage) {
+        // start logic [..]
+    }
+
+    private void finishSaga(final SytemResponse response) {
+        // finish logic [...]
+        setFinished();
+    }
+
+    @Override
+    public HandlerDescription describeHandlers() {
+        return HandlerDescriptions
+            .startedBy(IncomingRequest.class).usingMethod(this::startingSaga)
+            .handleMessage(SystemResponse.class).usingMethod(this::finishSaga)
+            .finishDescription();
+    }
+
+    // key readers and state creation [...]
+}
+```
+
+The main advantage here is that no reflection is involved. One can not forget an annotation or use the wrong method signature or type. Another "hidden" benefit is the fact that in case of an exception the call stack is not longer split up with an _InvocationTargetException_.
+
+There is an additional helper with the _AbstractHandler_ and _AbstractAutoTypedHandler_ classes. Those two provide a simple way to a saga with no state and is automatically finished. In comparison the the _AbstractSingleEventSaga_ no annotation is necessary and the handler method automatically created for you.
+
+```java
+public class MyMessageHandler extends AbstractAutoTypedHandler<MyMessage> {
+
+    @Override
+    public void handle(final MyMessage message) {
+        // do something based on the message
+    }
+}
+```
+
+The _AbstractHandler_ is similar to the _AbstractAutoTypedHandler_ but it requires the generic argument type instance as well in the constructor. This results in better performance (no reflection necessary to determine the generic type) at the cost of having to write the type two times.
+
+The JMH test suite (provided in this repo) showed a difference of about 1µs between the two handlers. This may not sound much. However, the tests show that the whole saga-lib messaging mechanic itself takes as well about 1µs. This means the message throughput is halved by using the _AbstractAutoTypedHandler_. Depending on the environment and the work done in the handlers (database access, network IO, ...), one microsecond might be a lot or negligible.
+
+That's the reason both handler implementations are provided to choose from.
