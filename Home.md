@@ -4,6 +4,7 @@ This lib makes it easy for a developer to focus on the actual state changes and 
 
 * [[Initialize|Initialize]]
 * [[Writing Sagas|Sagas]]
+    - [[Handler Descriptions (without Annotations)|HandlerDescription]]
 * [[Timeouts|Timeouts]]
 * [[Execution Order|Execution]]
 * [[Modules|Modules]]
@@ -17,7 +18,7 @@ The simplest way to use the library is to add a dependency to the maven artifact
 <dependency>
    <groupId>com.codebullets.saga-lib</groupId>
    <artifactId>saga-lib</artifactId>
-   <version>2.0.0</version>
+   <version>3.0.0</version>
 </dependency>
 ```
 
