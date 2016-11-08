@@ -1,5 +1,7 @@
 Starting with v3.0.0 the saga-lib provides an alternative way to define the messages being handled by a single saga. If one does not want to use annotations it's possible to implement ```DescribesHandlers``` and provide a description directly. The ```HandlerDescriptions``` utility class is there to help with this task.
 
+A description definition is started by first defining the starting message using the static _startedBy_ method followed by the handler. From this point forward any number of additional messages and handlers can added to the description.
+
 ```java
 public class DirectDescriptionSaga extends AbstractSaga<MySagaState>
         implements DescribesHandlers {
@@ -27,7 +29,7 @@ public class DirectDescriptionSaga extends AbstractSaga<MySagaState>
 
 The main advantage here is that no reflection is involved. One can not forget an annotation or use the wrong method signature or type. Another "hidden" benefit is the fact that in case of an exception the call stack is no longer split up with an _InvocationTargetException_.
 
-There is are additional helpers in the for of the _AbstractHandler_ and _AbstractAutoTypedHandler_ classes. Those two provide a simple way to implement sagas with no state which are automatically finished. In comparison the the _AbstractSingleEventSaga_ no annotation is necessary and the handler method is automatically created for you.
+There are additional helpers in the for of the _AbstractHandler_ and _AbstractAutoTypedHandler_ classes. Those two provide a simple way to implement sagas with no state which are automatically finished. In comparison the the _AbstractSingleEventSaga_ no annotation is necessary and the handler method is automatically created for you.
 
 ```java
 public class MyMessageHandler extends AbstractAutoTypedHandler<MyMessage> {
