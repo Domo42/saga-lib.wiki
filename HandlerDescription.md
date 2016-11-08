@@ -1,6 +1,6 @@
 Starting with v3.0.0 the saga-lib provides an alternative way to define the messages being handled by a single saga. If one does not want to use annotations it's possible to implement ```DescribesHandlers``` and provide a description directly. The ```HandlerDescriptions``` utility class is there to help with this task.
 
-A description definition is started by first defining the starting message using the static _startedBy_ method followed by the handler. From this point forward any number of additional messages and handlers can added to the description.
+A description definition is started by first defining the starting message using the static _startedBy_ method followed by the actual handler. From this point forward any number of additional messages and handlers can added to the description.
 
 ```java
 public class DirectDescriptionSaga extends AbstractSaga<MySagaState>
