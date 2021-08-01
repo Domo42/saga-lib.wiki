@@ -4,7 +4,7 @@ The saga-lib ships with a default implementation of ```TimeoutManager```. The im
 
 ```java
 @StartsSaga
-public void oderProduct(final OrderRequest request) {
+public void orderProduct(final OrderRequest request) {
   // perform async product ordering [...]
 
   // request a 5 second timeout
