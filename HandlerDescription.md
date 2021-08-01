@@ -29,7 +29,7 @@ public class DirectDescriptionSaga extends AbstractSaga<MySagaState>
 
 The main advantage here is that no reflection is involved. One can not forget an annotation or use the wrong method signature or type. Another "hidden" benefit is the fact that in case of an exception the call stack is no longer split up with an _InvocationTargetException_.
 
-There are additional helpers in the for of the _AbstractHandler_ and _AbstractAutoTypedHandler_ classes. Those two provide a simple way to implement sagas with no state which are automatically finished. In comparison the the _AbstractSingleEventSaga_ no annotation is necessary and the handler method is automatically created for you.
+There are additional helpers in the form of the _AbstractHandler_ and _AbstractAutoTypedHandler_ classes. Those two provide a simple way to implement sagas with no state which are automatically finished. In comparison to the _AbstractSingleEventSaga_ no annotation is necessary and the handler method is automatically created for you.
 
 ```java
 public class MyMessageHandler extends AbstractAutoTypedHandler<MyMessage> {
