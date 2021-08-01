@@ -2,9 +2,9 @@ To create a saga all there is to do is implementing the ```Saga``` interface. Co
 
 [[OrderProcessSaga.png]]
 
-As the order arrives from a client the credit card information needs to be verified first. Once verification has successfully finished the order is forwarded from processing to the warehouse. The next example shows how this can be implemented using the saga-lib. Please not that there is no timeout handling. Timeouts are described in detail on the [[Timeouts]] pages.
+As the order arrives from a client the credit card information needs to be verified first. Once verification has successfully finished the order is forwarded from processing to the warehouse. The next example shows how this can be implemented using the saga-lib. Please note that there is no timeout handling. Timeouts are described in detail on the [[Timeouts]] pages.
 
-First we needs to think of the state that is saved between the different messages. A saga state is a class that holds all the information that needs to be shared when handling different messages. This state is stored by the saga lib and recovered later when needed again. By default this class instance is stored in memory but the saga-lib makes it easy to save it into any kind of persistent data storage to be available even after fail-over scenarios. This can be done by implementing the ```StateStorage``` interface. (s. [[Initialize]] page).
+First we need to think of the state that is saved between the different messages. A saga state is a class that holds all the information that needs to be shared when handling different messages. This state is stored by the saga lib and recovered later when needed again. By default this class instance is stored in memory but the saga-lib makes it easy to save it into any kind of persistent data storage to be available even after fail-over scenarios. This can be done by implementing the ```StateStorage``` interface. (s. [[Initialize]] page).
 
 The example state below saves two different things; the originating *orderRequestId* and the *originator* where the request came from. Later on the id of billing request is also stored. However is not an explicit property. Rather it is added to a provided set of the super class because it is used as the instance key of the state. This can be seen where the key is explicitly added to the state using addInstanceKey() inside the saga.
 
@@ -34,7 +34,7 @@ public class OrderState extends AbstractSagaState<String> {
 }
 ```
 
-After the saga state has been declared we can implement our saga. The saga inherits from ```AbstractSaga``` which already implements some of the necessary methods from of the ```Saga``` interface. When needed needed it is perfectly fine to provide a completely new implementation of ```Saga``` but most of the time You should be fine by inheriting from either ```AbstractSaga``` order ```AbstractSingleEventSaga```.
+After the saga state has been declared we can implement our saga. The saga inherits from ```AbstractSaga``` which already implements some of the necessary methods from of the ```Saga``` interface. When needed needed it is perfectly fine to provide a completely new implementation of ```Saga``` but most of the time You should be fine by inheriting from either ```AbstractSaga``` or ```AbstractSingleEventSaga```.
 
 The saga has two direct dependencies one to the Billing and one to the Warehouse service. Those are injected in the constructor. When using a DI framework supporting JSR-330 like Guice or Spring the dependencies will be automatically resolved because of the *@Inject* annotation on the constructor.
 
